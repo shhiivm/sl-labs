@@ -1,12 +1,12 @@
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ShoppingBag } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { products } from "../utils/content";
-
-const whatsappNumber = "919621652557"; // Replace with your WhatsApp number
+import { useCart } from "../context/CartContext";
 
 function ProductDetail() {
   const { slug } = useParams();
   const product = products.find((item) => item.slug === slug);
+  const { addToCart, cartItems } = useCart();
 
   if (!product) {
     return (
@@ -22,10 +22,11 @@ function ProductDetail() {
     );
   }
 
-  const whatsappMessage = encodeURIComponent(
-    `Hi SL Labs, I'm interested in buying ${product.name}.`,
-  );
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+  const cartItem = cartItems.find((item) => item.id === product.id);
+  const cartQuantity = cartItem?.quantity || 0;
+  const outOfStock = product.stock <= 0;
+  const limitReached = cartQuantity >= Math.min(product.stock, 20);
+  const cartFull = !cartItem && cartItems.length >= 20;
 
   return (
     <main className="min-h-screen bg-[#F8F8F5] pt-20 text-[#222222]">
@@ -73,17 +74,31 @@ function ProductDetail() {
             </ul>
           </div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 bg-[#1F3A2D] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#315844]"
+          <button
+            type="button"
+            onClick={() => addToCart(product)}
+            disabled={outOfStock || limitReached || cartFull}
+            className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#1F3A2D] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#315844] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Buy now on WhatsApp <ArrowRight className="h-4 w-4" />
-          </a>
-          <p className="mt-3 text-xs leading-5 text-[#777D75]">
-            Continue to WhatsApp to ask about availability and place your order.
-          </p>
+            <ShoppingBag className="h-4 w-4" />
+            {outOfStock
+              ? "Out of stock"
+              : cartFull
+                ? "Cart limit reached"
+                : limitReached
+                  ? "Maximum quantity added"
+                  : cartQuantity > 0
+                    ? `Add more (${cartQuantity} in cart)`
+                    : "Add to cart"}
+          </button>
+          {cartQuantity > 0 && (
+            <Link
+              to="/cart"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#1F3A2D]"
+            >
+              View shopping cart <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
       </section>
     </main>

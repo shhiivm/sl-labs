@@ -3,10 +3,12 @@ import { Menu, X } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { navLinks } from "../../utils/content";
 import logo from "../../assets/images/logo/logo.png";
+import { useCart } from "../../context/CartContext";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { cartCount } = useCart();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -42,6 +44,35 @@ function Navbar() {
             </li>
           ))}
         </ul>
+        <Link
+  to="/cart"
+  aria-label={`Shopping cart, ${cartCount} items`}
+  className="relative inline-flex items-center p-2"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="25"
+    height="25"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M6 7h12l2 14H4L6 7Z" />
+    <path d="M9 9V5a3 3 0 0 1 6 0v4" />
+  </svg>
+
+  {cartCount > 0 && (
+    <span className="absolute -top-1 -right-1
+      bg-green-900 text-white text-xs
+      min-w-5 h-5 px-1 rounded-full
+      flex items-center justify-center">
+      {cartCount}
+    </span>
+  )}
+</Link>
 
         {/* <div className="hidden items-center gap-4 lg:flex">
           <a

@@ -8,20 +8,24 @@ export const navLinks = [
 
 export const products = [
   {
+    id: 1,
     slug: "hairglow-hair-oil",
     name: "HairGlow Hair Oil",
     mrp: 249,
     price: 199,
+    stock: 20,
     image:"https://res.cloudinary.com/dgzmz1cls/image/upload/v1791167074/Botanical_HairGlow_Oil_Product_Display_pbvlfh.png",
     description:
       "A lightweight botanical oil that restores softness, shine, and scalp comfort.",
     benefits: ["Deep nourishment", "Frizz control", "Scalp comfort"],
   },
   {
+    id: 2,
     slug: "hairglow-hair-spray",
     name: "HairGlow Hair Spray",
     mrp: 199,
     price: 179,
+    stock: 20,
     image:
       "https://res.cloudinary.com/dgzmz1cls/image/upload/v1791166699/Botanical_HairGlow_Spray_Still_Life_gfga3o.png",
     description:
@@ -29,10 +33,12 @@ export const products = [
     benefits: ["Heat protection", "Soft hold", "Velvety finish"],
   },
   {
-    slug: "sl-labs-rose-water",
+    id: 3,
+    slug: "rose-water",
     name: "Sl Labs Rose Water",
     mrp: 119,
     price: 99,
+    stock: 20,
     image:
       "https://res.cloudinary.com/dgzmz1cls/image/upload/v1791166523/image-gen-1_2_mkp08y.png",
     description:

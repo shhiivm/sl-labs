@@ -17,7 +17,17 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "sl_labs_db",
+			"database_name": "sl-labs-db",
+			"database_id": "fec5d840-4214-45e8-ada3-bd113b464cd3"
+		}
+	],
+	"triggers": {
+  "crons": ["* * * * *"]
+}
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement

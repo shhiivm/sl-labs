@@ -3,7 +3,7 @@ import { ArrowUp, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 // import Navbar from "../components/layout/Navbar";
 import Hero from "../components/sections/Hero";
-import Products from "../components/sections/Products";
+import ProductSection from "../components/sections/ProductSection";
 import WhyChoose from "../components/sections/WhyChoose";
 import FAQ from "../components/sections/FAQ";
 
@@ -45,7 +45,7 @@ function Home() {
       />
       <main>
         <Hero />
-        <Products />
+        <ProductSection />
         <WhyChoose />
         <FAQ />
       </main>

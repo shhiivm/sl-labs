@@ -1,23 +1,63 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
+
+import { Hono } from "hono";
+import { cors } from "hono/cors";
+
+import products from "./routes/products.js";
+import shipping from "./routes/shipping.js";
+import orders from "./routes/orders.js";
+import {
+  releaseExpiredReservations,
+} from "./services/inventoryService.js";
+
+const app = new Hono();
+
+app.use(
+  "/api/*",
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://sllabscare.com",
+      "https://www.sllabscare.com",
+    ],
+    allowMethods: [
+      "GET", "POST", "PATCH", "DELETE", "OPTIONS"
+    ],
+    allowHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
+app.get("/", (c) => {
+  return c.json({
+    success: true,
+    message: "Welcome to SL Labs API",
+    version: "1.0.0",
+  });
+});
+
+app.get("/api/health", (c) => {
+  return c.json({
+    status: "healthy",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.route("/api/products", products);
+app.route("/api/shipping", shipping);
+app.route("/api/orders", orders);
+
 
 export default {
-	async fetch(request, env, ctx) {
-		const url = new URL(request.url);
-		switch (url.pathname) {
-			case '/message':
-				return new Response('Hello, World!');
-			case '/random':
-				return new Response(crypto.randomUUID());
-			default:
-				return new Response('Not Found', { status: 404 });
-		}
-	},
+  fetch: app.fetch,
+
+  async scheduled(event, env, ctx) {
+    const result = await releaseExpiredReservations(
+      env.sl_labs_db
+    );
+
+    console.log(
+      "Expired reservations released:",
+      result.released
+    );
+  },
 };
+

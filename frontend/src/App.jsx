@@ -8,6 +8,9 @@ import BlogPost from "./pages/BlogPost";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import { Blogs } from "./pages/Blogs";
+import Checkout from "./pages/Checkout";
+import Cart from "./pages/Cart";
+import OrderConfirmation from "./pages/OrderConfirmation";
 
 function App() {
   return (
@@ -21,6 +24,10 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:slug" element={<BlogPost />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/order-confirmation/:orderId" element={<OrderConfirmation />}
+/>
       </Routes>
       <Footer />
     </Router>
